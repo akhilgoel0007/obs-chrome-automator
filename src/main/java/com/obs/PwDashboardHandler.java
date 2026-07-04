@@ -114,7 +114,11 @@ public class PwDashboardHandler extends PwTopicVideoHandler {
         Locator targetEle = pageListElement(elements, normalizeTxt(topic));
 
         if (targetEle != null) {
-            Console.success("Clicking for \"" + topic + "\" Button.", 1, 0, 0);
+            Console.success(
+                    "Clicking for \"" + topic + "\" Button.",
+                    1, 0, 0, true
+            );
+
             targetEle.click();
 
             pwPageHandler.waitForDocumentLoad(1, 0, 0);
@@ -140,14 +144,14 @@ public class PwDashboardHandler extends PwTopicVideoHandler {
                     }
             );
 
-            Console.info("Preparing video for recording.", 1, 1, 0);
+            Console.info("Preparing video for recording.", 1, 1, 0, true);
             super.waitForVideoMetaDataToLoad();
 
             super.toggleVideo(VideoPlayerActions.PAUSE);
 
             super.resetVideo();
             Wait.forSeconds(DELAY_AFTER_RESETTING_VIDEO);
-            Console.success("Video reset done.",2,0,0);
+            Console.success("Video reset done.",2,0,0, true);
 
             int completeTopicDurationInSecs = super.getVideoDurationInSeconds();
             int topicDurationWithPlaybackSpeed = super.getVideoDurationWithPlaybackSpeed(
@@ -156,7 +160,7 @@ public class PwDashboardHandler extends PwTopicVideoHandler {
 
             Console.success(
                     String.format("Total video duration: [%d]", topicDurationWithPlaybackSpeed),
-                    2,0,0
+                    2,0,0, true
             );
 
             int currentVideoLoop = 0;
@@ -165,30 +169,30 @@ public class PwDashboardHandler extends PwTopicVideoHandler {
 
             Console.success(
                     String.format("Total video loops: [%d]", totalVideoLoops),
-                    2,0,0
+                    2,0,0, true
             );
 
             super.toggleFullScreen();
-            Console.success("Player entered into full screen mode.", 2,0,0);
+            Console.success("Player entered into full screen mode.", 2,0,0, true);
 
             super.playVideoAtFastPace(VIDEO_PLAYBACK_SPEED);
             Console.success(
                     String.format("Increasing the playback speed to [%2fx].", VIDEO_PLAYBACK_SPEED),
-                    2, 0,0
+                    2, 0,0, true
             );
 
             super.toggleVideo(VideoPlayerActions.PLAY);
-            Console.success("Playing video.", 2, 0,0);
+            Console.success("Playing video.", 2, 0,0, true);
 
             while (currentVideoLoop < totalVideoLoops) {
                 if (totalVideoLoops - currentVideoLoop < threshHoldLoops) {
                     boolean videoFinished = super.videoIsComplete(completeTopicDurationInSecs);
 
                     if (videoFinished) {
-                        Console.success("Video recording is finished.", 2, 0,0);
+                        Console.success("Video recording is finished.", 2, 0,0, true);
                         break;
                     } else {
-                        Console.info("Video recording finished status: " + videoFinished, 2, 0,0);
+                        Console.info("Video recording finished status: " + videoFinished, 2, 0,0, true);
                     }
                 }
 
@@ -214,11 +218,11 @@ public class PwDashboardHandler extends PwTopicVideoHandler {
                     Console.success(
                             String.format(
                                     "[Loop %d] Continue playing video.", currentVideoLoop
-                            ), 2, 1, 0
+                            ), 2, 1, 0, true
                     );
                 } else if (!internetIsAvailable.get() || buffering) {
                     if (buffering) {
-                        Console.warn("Video is buffering!", 2, 0, 0);
+                        Console.warn("Video is buffering!", 2, 0, 0, true);
                     }
 
                     if (!super.videoIsPaused()) {
@@ -232,7 +236,7 @@ public class PwDashboardHandler extends PwTopicVideoHandler {
                     Console.warn(
                             String.format(
                                     "[Loop %d] Pause video.", (currentVideoLoop + 1)
-                            ), 2, 1, 0
+                            ), 2, 1, 0, true
                     );
                 }
             }

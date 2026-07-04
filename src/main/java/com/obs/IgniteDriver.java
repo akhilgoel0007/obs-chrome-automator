@@ -26,16 +26,6 @@ public class IgniteDriver implements Runnable {
         this.allTopicsAreRecorded = allTopicsAreRecorded;
     }
 
-    // The function triggered when state changes to true
-    private void startIgniteDriver() {
-        Console.info("\n   *** [Process A] Start() triggered! Resuming tasks. ***\n");
-    }
-
-    // The function triggered when state changes to false
-    private void stopIgniteDriver() {
-        Console.info("\n   *** [Process A] Stop() triggered! Pausing all tasks. ***\n");
-    }
-
     private boolean initializedChromeDriver() {
         try {
             ChromeDriver chromeDriver = new ChromeDriver();

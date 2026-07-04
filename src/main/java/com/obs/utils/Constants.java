@@ -19,10 +19,6 @@ public class Constants {
             "Digital Electronics",
             "combinational_circuits",
             List.of(
-                    "combinational_circuits_09",
-                    "combinational_circuits_10",
-                    "combinational_circuits_11",
-                    "combinational_circuits_12",
                     "combinational_circuits_13"
             )
     );

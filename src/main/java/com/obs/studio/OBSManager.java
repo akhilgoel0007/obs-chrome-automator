@@ -27,7 +27,7 @@ public class OBSManager extends OBSRemoteControllerHandler {
             recordingIsPaused = false;
             recordingIsInProgress = true;
 
-            Console.debug("Recording started.", 2, 0, 0);
+            Console.debug("Recording started.", 2, 0, 0, true);
         }
     }
 
@@ -38,7 +38,7 @@ public class OBSManager extends OBSRemoteControllerHandler {
             recordingIsPaused = true;
             recordingIsInProgress = false;
 
-            Console.debug("Recording paused.", 2, 0, 0);
+            Console.debug("Recording paused.", 2, 0, 0, true);
         }
     }
 
@@ -50,7 +50,7 @@ public class OBSManager extends OBSRemoteControllerHandler {
                 recordingIsPaused = false;
                 recordingIsInProgress = true;
 
-                Console.debug("Recording resumed.", 2, 0, 0);
+                Console.debug("Recording resumed.", 2, 0, 0, true);
             } else {
                 this.startRecording();
             }
@@ -65,7 +65,7 @@ public class OBSManager extends OBSRemoteControllerHandler {
             recordingIsPaused = false;
             recordingIsInProgress = false;
 
-            Console.debug("Recording stopped.", 2, 0, 0);
+            Console.debug("Recording stopped.", 2, 0, 0, true);
         }
     }
 
